@@ -1,0 +1,60 @@
+server:
+  port: 8080
+
+challenge:
+  features:
+    purge-enabled: false
+
+spring:
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          "[batch_size]": 100
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    publisher-confirm-type: correlated
+    template:
+      mandatory: true
+    listener:
+      simple:
+        acknowledge-mode: AUTO
+        prefetch: ${RABBITMQ_PREFETCH:250}
+        default-requeue-rejected: false
+
+rabbit:
+  posts:
+    exchange: ${POSTS_EXCHANGE:rp.posts.commands}
+    dlx: ${POSTS_DLX:rp.posts.dlx}
+    queues:
+      create: ${POSTS_CREATE_QUEUE:rp.posts.cmd.create.q}
+      update: ${POSTS_UPDATE_QUEUE:rp.posts.cmd.update.q}
+      delete: ${POSTS_DELETE_QUEUE:rp.posts.cmd.delete.q}
+    routing:
+      create: ${POSTS_CREATE_RK:posts.create}
+      update: ${POSTS_UPDATE_RK:posts.update}
+      delete: ${POSTS_DELETE_RK:posts.delete}
+
+  comments:
+    exchange: ${COMMENTS_EXCHANGE:rp.comments.commands}
+    dlx: ${COMMENTS_DLX:rp.comments.dlx}
+    queues:
+      create: ${COMMENTS_CREATE_QUEUE:rp.comments.cmd.create.q}
+      update: ${COMMENTS_UPDATE_QUEUE:rp.comments.cmd.update.q}
+      delete: ${COMMENTS_DELETE_QUEUE:rp.comments.cmd.delete.q}
+    routing:
+      create: ${COMMENTS_CREATE_RK:comments.create}
+      update: ${COMMENTS_UPDATE_RK:comments.update}
+      delete: ${COMMENTS_DELETE_RK:comments.delete}

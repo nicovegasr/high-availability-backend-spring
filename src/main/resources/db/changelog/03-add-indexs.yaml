@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-indexes-1
+      author: nico
+      changes:
+        - createIndex:
+            tableName: posts
+            indexName: idx_post_created_at
+            columns:
+              - column:
+                  name: created_at
+        - createIndex:
+            tableName: posts
+            indexName: idx_post_likes
+            columns:
+              - column:
+                  name: likes
+        - createIndex:
+            tableName: posts
+            indexName: idx_post_title
+            columns:
+              - column:
+                  name: title
+        - createIndex:
+            tableName: comments
+            indexName: idx_comment_post_id
+            columns:
+              - column:
+                  name: post_id
+        - createIndex:
+            tableName: comments
+            indexName: idx_comment_created_at
+            columns:
+              - column:
+                  name: created_at

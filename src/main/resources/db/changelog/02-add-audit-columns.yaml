@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2-add-audit-columns-to-posts
+      author: nico
+      changes:
+        - addColumn:
+            tableName: posts
+            columns:
+              - column:
+                  name: created_by
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: last_modified_by
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true
+
+  - changeSet:
+      id: 3-add-audit-columns-to-comments
+      author: nico
+      changes:
+        - addColumn:
+            tableName: comments
+            columns:
+              - column:
+                  name: created_by
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: last_modified_by
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: true

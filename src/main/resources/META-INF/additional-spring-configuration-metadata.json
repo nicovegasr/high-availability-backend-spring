@@ -1,0 +1,87 @@
+{"properties": [
+  {
+    "name": "rabbit.posts.exchange",
+    "type": "java.lang.String",
+    "description": "Exchange name for posts commands"
+  },
+  {
+    "name": "rabbit.posts.dlx",
+    "type": "java.lang.String",
+    "description": "Dead Letter Exchange for posts commands"
+  },
+  {
+    "name": "rabbit.posts.queues.create",
+    "type": "java.lang.String",
+    "description": "Queue name for creating posts"
+  },
+  {
+    "name": "rabbit.posts.queues.update",
+    "type": "java.lang.String",
+    "description": "Queue name for updating posts"
+  },
+  {
+    "name": "rabbit.posts.queues.delete",
+    "type": "java.lang.String",
+    "description": "Queue name for deleting posts"
+  },
+  {
+    "name": "rabbit.posts.routing.create",
+    "type": "java.lang.String",
+    "description": "Routing key for creating posts"
+  },
+  {
+    "name": "rabbit.posts.routing.update",
+    "type": "java.lang.String",
+    "description": "Routing key for updating posts"
+  },
+  {
+    "name": "rabbit.posts.routing.delete",
+    "type": "java.lang.String",
+    "description": "Routing key for deleting posts"
+  },
+  {
+    "name": "rabbit.comments.exchange",
+    "type": "java.lang.String",
+    "description": "Exchange name for comments commands"
+  },
+  {
+    "name": "rabbit.comments.dlx",
+    "type": "java.lang.String",
+    "description": "Dead Letter Exchange for comments commands"
+  },
+  {
+    "name": "rabbit.comments.queues.create",
+    "type": "java.lang.String",
+    "description": "Queue name for creating comments"
+  },
+  {
+    "name": "rabbit.comments.queues.update",
+    "type": "java.lang.String",
+    "description": "Queue name for updating comments"
+  },
+  {
+    "name": "rabbit.comments.queues.delete",
+    "type": "java.lang.String",
+    "description": "Queue name for deleting comments"
+  },
+  {
+    "name": "rabbit.comments.routing.create",
+    "type": "java.lang.String",
+    "description": "Routing key for creating comments"
+  },
+  {
+    "name": "rabbit.comments.routing.update",
+    "type": "java.lang.String",
+    "description": "Routing key for updating comments"
+  },
+  {
+    "name": "rabbit.comments.routing.delete",
+    "type": "java.lang.String",
+    "description": "Routing key for deleting comments"
+  },
+  {
+    "name": "challenge.features.purge-enabled",
+    "type": "java.lang.String",
+    "description": "A description for 'challenge.features.purge-enabled'"
+  }
+]}

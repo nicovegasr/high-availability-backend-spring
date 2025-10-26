@@ -1,0 +1,101 @@
+"""
+GraphQL schema for posts and comments operations.
+"""
+type Query {
+  post(id: ID!): Post
+  posts(filter: PostFilterInput): PostPage!
+  comment(id: ID!): Comment
+  comments(page: Int = 0, size: Int = 100): CommentPage!
+}
+
+type Mutation {
+  createPost(input: PostCreateInput!): CommandResponse!
+  updatePost(input: PostUpdateInput!): CommandResponse!
+  deletePost(id: ID!): CommandResponse!
+  createComment(input: CommentCreateInput!): CommandResponse!
+  updateComment(input: CommentUpdateInput!): CommandResponse!
+  deleteComment(id: ID!): CommandResponse!
+}
+
+type Post {
+  id: ID!
+  title: String!
+  content: String!
+  createdAt: String!
+  lastModifiedDate: String!
+  likes: Int!
+}
+
+type Comment {
+  id: ID!
+  content: String!
+  createdAt: String!
+  lastModifiedDate: String!
+  postId: ID!
+}
+
+type PostPage {
+  content: [Post!]!
+  page: Int!
+  size: Int!
+  totalElements: Int!
+  totalPages: Int!
+  last: Boolean!
+}
+
+type CommentPage {
+  content: [Comment!]!
+  page: Int!
+  size: Int!
+  totalElements: Int!
+  totalPages: Int!
+  last: Boolean!
+}
+
+input PostFilterInput {
+  page: Int = 0
+  size: Int = 100
+  sort: PostSort = CREATED_AT
+  order: OrderDirection = DESC
+  from: String
+  to: String
+  minLikes: Int
+  title: String
+}
+
+enum PostSort {
+  CREATED_AT
+  LIKES
+}
+
+enum OrderDirection {
+  ASC
+  DESC
+}
+
+input PostCreateInput {
+  title: String!
+  content: String!
+}
+
+input PostUpdateInput {
+  id: ID!
+  title: String
+  content: String
+  likes: Int
+}
+
+input CommentCreateInput {
+  postId: ID!
+  content: String!
+}
+
+input CommentUpdateInput {
+  id: ID!
+  content: String
+  postId: ID
+}
+
+type CommandResponse {
+  requestId: ID!
+}

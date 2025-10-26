@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/01-initilize-db.yaml
+  - include:
+      file: db/changelog/02-add-audit-columns.yaml
+  - include:
+      file: db/changelog/03-add-indexs.yaml
